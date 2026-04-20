@@ -1,0 +1,19 @@
+domain         = "spoke.aws-apac.mobb.cloud"
+aws_region     = "ap-southeast-4"
+parent_zone_id = ""  # Set to the hosted zone ID of the parent domain (e.g. domain.com) for automatic NS delegation
+
+spoke_clusters = {
+  dev-spoke-1 = {
+    oidc_endpoint          = "oidc.op1.openshiftapps.com/2p0krbvqdk27e6l44pttj3ae8o63elle"
+    cert_manager_role_name = "dev-spoke-1-rosa-cert-manager"
+  }
+  dev-spoke-2 = {
+    oidc_endpoint          = "oidc.op1.openshiftapps.com/2p35i5uh1eurnpf2q0ur7mgsnd19s2q2"
+    cert_manager_role_name = "dev-spoke-2-rosa-cert-manager"
+  }
+}
+
+tags = {
+  Project   = "validated-pattern"
+  ManagedBy = "Terraform"
+}
